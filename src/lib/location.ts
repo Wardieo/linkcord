@@ -38,7 +38,8 @@ export function getOwnerSecret() {
 }
 
 export function getAppUrl() {
-  return (import.meta.env.VITE_PUBLIC_APP_URL || window.location.origin).replace(/\/$/, '')
+  const configuredUrl = import.meta.env.VITE_PUBLIC_APP_URL?.trim().replace(/\/$/, '')
+  return configuredUrl || window.location.origin
 }
 
 export function googleMapsUrl(latitude: number, longitude: number) {

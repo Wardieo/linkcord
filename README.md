@@ -1,6 +1,6 @@
 # linkcord
 
-A web-only, permission-based location sharing MVP. A requester creates a 30-minute link directly in the browser; a friend opens it without an account and must explicitly click **Share My Location** before the browser geolocation prompt appears.
+A web-only, permission-based location sharing MVP. A requester creates a 30-minute link directly in the browser; a friend opens it in any modern browser without an account and must explicitly click **Share My Location** before the browser geolocation prompt appears.
 
 ## Setup
 
@@ -33,7 +33,7 @@ Use HTTPS in production. Mobile browsers will not grant geolocation permission t
 
 ## Test the flow
 
-Open `/dashboard` and generate a link. Open that link in a second browser or private window. The friend sees the consent page; only clicking **Share My Location** calls `navigator.geolocation.getCurrentPosition`. Allow the browser prompt and return to the requester dashboard, which polls for updates without a refresh.
+Open `/dashboard` and generate a link. Open that HTTPS link in any second browser or private window. The friend sees the consent page; only clicking **Share My Location** calls `navigator.geolocation.getCurrentPosition`. Allow the browser prompt and return to the requester dashboard, which polls for updates without a refresh.
 
 The link is single-use, expires after 30 minutes, and can be cancelled by the requester. The browser stores a separate random owner secret in local storage so the requester can see only requests created in that browser. Clearing site storage loses access to those requests. The friend flow uses security-definer RPC functions that accept only the opaque token. RLS prevents anonymous table reads.
 
