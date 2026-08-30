@@ -70,7 +70,14 @@ export function Dashboard() {
       { owner_secret: ownerSecret, request_id: id },
     );
     if (cancelError) setError(cancelError.message);
-    else load();
+    else {
+      setRequests((current) => current.filter((request) => request.id !== id));
+      setShares((current) => {
+        const next = { ...current };
+        delete next[id];
+        return next;
+      });
+    }
   }
   return (
     <main className="app-shell">
